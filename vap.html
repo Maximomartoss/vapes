@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vapoo</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Hacer que el icono de menú hamburguesa siempre siga la pantalla */
+    #menu-hamburguesa {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    /* Estilos para la sección de contacto */
+    #contacto-section {
+      padding: 40px 20px;
+      color: white;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #contacto-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .contacto-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contacto-logo {
+      text-align: center;
+    }
+
+    .logo-contacto {
+      max-width: 300px;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    .redes-sociales {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .red-social {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 25px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s ease;
+      min-width: 200px;
+      justify-content: center;
+    }
+
+    .red-social:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .icono-red-social {
+      width: 30px;
+      height: 30px;
+      filter: brightness(0) invert(1);
+    }
+
+    .red-social span {
+      font-size: 1.2em;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .logo-contacto {
+        max-width: 250px;
+      }
+      
+      .red-social {
+        min-width: 180px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <div class="smoke-bg">
+      <video id="smokeVideo" autoplay muted loop>
+        <source src="video humo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <!-- Menú hamburguesa -->
+    <img src="LOGO/images-removebg-preview.png" id="menu-hamburguesa" alt="Menú" class="menu-hamburguesa">
+         <div class="brand-logo">
+       <img src="LOGO/ChatGPT Image 13 ago 2025, 11_12_38 p.m..png" alt="VAPER HOUSE Logo" class="logo-img">
+     </div>
+     
+     <!-- Sección de productos -->
+     <section id="productos-section" style="margin-top: 30px; background: rgba(30,30,30,0.7); display: block;">
+       <h2 id="titulo-categoria">PRODUCTOS</h2>
+       <div id="productos-grid"></div>
+     </section>
+
+     <!-- Sección de contacto -->
+     <section id="contacto-section" style="margin-top: 30px; background: rgba(30,30,30,0.7); display: none;">
+       <h2>CONTACTO</h2>
+       <div class="contacto-content">
+         <div class="contacto-logo">
+           <img src="LOGO/ChatGPT Image 13 ago 2025, 11_12_38 p.m..png" alt="VAPER HOUSE Logo" class="logo-contacto">
+         </div>
+         <div class="redes-sociales">
+           <a href="https://wa.me/5491112345678" target="_blank" class="red-social">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="icono-red-social">
+             <span>WhatsApp</span>
+           </a>
+           <a href="https://www.instagram.com/vapoo" target="_blank" class="red-social">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" class="icono-red-social">
+             <span>Instagram</span>
+           </a>
+         </div>
+       </div>
+     </section>
+ 
+   </div>
+
+  <!-- Overlay para cerrar el menú -->
+  <div id="sidebar-overlay" class="sidebar-overlay sidebar-overlay-hidden"></div>
+
+  <!-- Sidebar oculto -->
+  <nav id="sidebar" class="sidebar-hidden">
+    <ul>
+      <li class="menu-item-with-submenu">
+        <span class="menu-item-text">Productos</span>
+        <span class="submenu-toggle">▼</span>
+        <ul class="submenu">
+        <li data-categoria="todos">VER TODOS</li>
+        <li data-categoria="RECARGABLES">RECARGABLES</li>
+        <li data-categoria="LÍQUIDOS">LÍQUIDOS</li>
+        <li data-categoria="DESCARTABLES">DESCARTABLES</li>
+        </ul>
+      </li>
+      <li class="menu-item-with-submenu">
+        <span class="menu-item-text">Nosotros</span>
+        <span class="submenu-toggle">▼</span>
+        <ul class="submenu">
+          <li data-red-social="whatsapp">WhatsApp</li>
+          <li data-red-social="instagram">Instagram</li>
+        </ul>
+      </li>
+      <li data-seccion="contacto">Contacto</li>
+    </ul>
+    
+    
+  </nav>
+
+  <script src="smoke.js"></script>
+  <script>
+    // Manejo de navegación del menú
+    document.addEventListener('DOMContentLoaded', function() {
+      // Obtener elementos del menú
+      const menuItems = document.querySelectorAll('#sidebar li');
+      const productosSection = document.getElementById('productos-section');
+      const contactoSection = document.getElementById('contacto-section');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+
+      // Función para mostrar sección
+      function mostrarSeccion(seccion) {
+        // Ocultar todas las secciones
+        productosSection.style.display = 'none';
+        contactoSection.style.display = 'none';
+        
+        // Mostrar la sección seleccionada
+        if (seccion === 'productos') {
+          productosSection.style.display = 'block';
+        } else if (seccion === 'contacto') {
+          contactoSection.style.display = 'block';
+        }
+        
+        // Cerrar el sidebar
+        sidebar.classList.add('sidebar-hidden');
+        overlay.classList.add('sidebar-overlay-hidden');
+      }
+
+      // Event listeners para elementos del menú
+      menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (this.getAttribute('data-seccion') === 'contacto') {
+            mostrarSeccion('contacto');
+          } else if (this.getAttribute('data-categoria')) {
+            mostrarSeccion('productos');
+            // Aquí puedes agregar lógica para filtrar productos por categoría
+          } else if (this.getAttribute('data-red-social')) {
+            const redSocial = this.getAttribute('data-red-social');
+            if (redSocial === 'whatsapp') {
+              window.open('https://wa.me/5491112345678', '_blank');
+            } else if (redSocial === 'instagram') {
+              window.open('https://www.instagram.com/vapoo', '_blank');
+            }
+            // Cerrar el sidebar después de hacer clic
+            sidebar.classList.add('sidebar-hidden');
+            overlay.classList.add('sidebar-overlay-hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
